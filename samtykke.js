@@ -5,6 +5,8 @@
   var NOKKEL = 'samtykke-v1', ET_AAR = 365 * 864e5;
   var en = document.documentElement.lang.indexOf('en') === 0;
   var harStat = !!C.stat;
+  // Oppe på forsiden og Om oss (knappene og overskriften er nede), nede på undersidene (overskriften er oppe).
+  var forside = /^\/((en|om-oss)\/?)?(index\.html)?$/.test(location.pathname);
   var T = en ? {
     tittel: 'A small question', tekst: harStat
       ? 'We would like to use cookies for statistics and ad measurement. Is that okay?'
@@ -118,7 +120,7 @@
     '.sam-v label{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;cursor:pointer}.sam-v b{display:block;font-size:14px}.sam-v input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:' + C.fg + '}' +
     '.sam :focus-visible{outline:2px solid ' + C.fg + ';outline-offset:2px}' +
     '.sam-kart{box-sizing:border-box;width:100%;height:100%;min-height:240px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;background:' + C.bg + ';color:' + C.fg + ';font:400 14px/1.45 ' + C.font + ';text-align:center;cursor:pointer;filter:none}.sam-kart b{font-size:17px;text-decoration:underline;text-underline-offset:4px}' +
-    '@media(max-width:820px){.sam{left:12px;right:12px;width:auto;' + (C.toppMobil ? 'top:' + C.toppMobil + ';bottom:auto' : 'top:auto;bottom:calc(12px + env(safe-area-inset-bottom))') + ';padding:14px 14px ' + (harStat ? '4px' : '14px') + '}.sam p{font-size:14px;line-height:1.4;margin-bottom:10px}.sam .sam-t{display:none}.sam .sam-l{margin:0}}' +
+    '@media(max-width:820px){.sam{left:12px;right:12px;width:auto;' + (C.toppMobil && forside ? 'top:' + C.toppMobil + ';bottom:auto' : 'top:auto;bottom:calc(' + (C.bunnMobil || '12px') + ' + env(safe-area-inset-bottom))') + ';padding:14px 14px ' + (harStat ? '4px' : '14px') + '}.sam p{font-size:14px;line-height:1.4;margin-bottom:10px}.sam .sam-t{display:none}.sam .sam-l{margin:0}}' +
     '@media(prefers-reduced-motion:reduce){.sam{transition:none}}@media print{.sam{display:none}}';
   document.head.appendChild(css);
 
