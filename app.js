@@ -77,4 +77,11 @@
   window.addEventListener("scroll", scheduleSweep, { passive: true });
   window.addEventListener("resize", scheduleSweep);
   scheduleSweep();
+
+  // Google Ads: bord måles på lenken, så engelske knapper også teller. Samme handling som i Tag Manager, telles én gang.
+  window.dataLayer = window.dataLayer || [];
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href*="booking.gastroplanner.no"]');
+    if (a) (function () { window.dataLayer.push(arguments); })("event", "conversion", { send_to: "AW-17305551721/qp6wCJyXlpIcEOmG97tA" });
+  });
 })();
